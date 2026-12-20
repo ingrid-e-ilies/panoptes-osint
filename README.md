@@ -1,8 +1,8 @@
 # PANOPTES · inteligencia de fuentes abiertas
 
-Investiga empresas y dominios con fuentes abiertas. Escribe un nombre («Inditex») o un dominio («telefonica.com»): la página identifica la organización, sitúa en un mapamundi su sede, sus filiales y sus servidores, y enlaza cada dato con su fuente.
+Investiga empresas y dominios con fuentes abiertas. Escribe un nombre («Inditex») o un dominio («telefonica.com»): la página identifica la organización, sitúa en un globo terráqueo en 3D su sede, sus filiales y sus servidores, y enlaza cada dato con su fuente.
 
-El mapa tiene además capas en vivo: callejero y vista satélite, 9.408 cámaras públicas de tráfico con su imagen en directo, 387 satélites en órbita y los sismos del último día.
+El mapa tiene además capas en vivo: callejero y vista satélite, 9.408 cámaras públicas de tráfico con su imagen en directo, 387 satélites a su altura real y los sismos del último día.
 
 **Ábrela aquí:** https://ingrid-e-ilies.github.io/panoptes-osint/
 
@@ -25,9 +25,25 @@ También puedes descargar `index.html` y abrirlo con doble clic. Es un solo arch
 
 Cada consulta sale directamente de tu navegador hacia la fuente, sin servidor intermedio. Algunas fuentes limitan el número de consultas: si una falla, la página lo indica y puedes reintentarlo en unos minutos.
 
+## Globo 3D
+
+El mapa se abre como un globo que puedes girar, acercar e inclinar, dibujado con WebGL en tu navegador. Los satélites aparecen a su altura real, y los arcos de la investigación salen de la sede y se curvan sobre la superficie. El botón **3D** cambia al mapamundi plano, y la página recuerda tu elección.
+
+| Para | Ratón | Pantalla táctil | Teclado, con el mapa seleccionado |
+|---|---|---|---|
+| Girar la Tierra | Arrastrar | Arrastrar con un dedo | Flechas |
+| Acercar o alejar | Rueda o doble clic | Pellizcar | + y − |
+| Inclinar la vista | Arrastrar con el botón derecho, o con Ctrl o Mayús pulsada | Deslizar dos dedos en vertical | Mayús + ↑ y ↓ |
+| Cambiar el rumbo | Igual que inclinar, en horizontal | Girar dos dedos | Mayús + ← y → |
+| Ver la Tierra entera | Botón del globo | Botón del globo | 0 |
+
+La brújula vuelve a poner el norte arriba y la vista desde arriba; si ya lo están, inclina la vista. Solo se puede inclinar al acercarse: desde lejos se ve la Tierra entera.
+
+Si el navegador no puede usar WebGL, la página muestra el mapa plano y el botón 3D queda desactivado.
+
 ## Capas del mapa
 
-Arriba a la izquierda eliges el mapa base; abajo enciendes o apagas cada capa. Pulsa una cámara, un satélite o un sismo para abrir su ficha.
+Arriba a la izquierda eliges el mapa base y el globo o el mapa plano; abajo enciendes o apagas cada capa. Pulsa una cámara, un satélite o un sismo para abrir su ficha.
 
 | Capa | Fuente | Qué muestra |
 |---|---|---|
