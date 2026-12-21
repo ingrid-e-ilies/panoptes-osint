@@ -1,6 +1,6 @@
 # PANOPTES · inteligencia de fuentes abiertas
 
-Investiga empresas y dominios con fuentes abiertas. Escribe un nombre («Inditex») o un dominio («telefonica.com»): la página identifica la organización, sitúa en un globo terráqueo en 3D su sede, sus filiales y sus servidores, y enlaza cada dato con su fuente.
+Investiga empresas, dominios y lugares con fuentes abiertas. Escribe un nombre («Inditex»), un dominio («telefonica.com») o un lugar («Pozuelo de Alarcón»). De una organización, la página sitúa en un globo terráqueo en 3D su sede, sus filiales y sus servidores. De un lugar, reúne sus datos y lo que pasa allí ahora. Cada dato enlaza con su fuente.
 
 El mapa tiene además capas en vivo: callejero y vista satélite, 9.408 cámaras públicas de tráfico con su imagen en directo, 387 satélites a su altura real y los sismos del último día.
 
@@ -21,9 +21,30 @@ También puedes descargar `index.html` y abrirlo con doble clic. Es un solo arch
 | crt.sh y Cert Spotter | Certificados TLS y subdominios |
 | Internet Archive | Primera captura de la web |
 | GDELT | Titulares de prensa de los últimos tres meses |
+| Open-Meteo | Tiempo actual y previsión de un lugar (CC BY 4.0) |
+| Copernicus CAMS, vía Open-Meteo | Índice europeo de calidad del aire y contaminantes |
 | OpenStreetMap (Nominatim) | Ubicación de la sede cuando no hay coordenadas · © colaboradores de OpenStreetMap, ODbL |
 
 Cada consulta sale directamente de tu navegador hacia la fuente, sin servidor intermedio. Algunas fuentes limitan el número de consultas: si una falla, la página lo indica y puedes reintentarlo en unos minutos.
+
+## Lugares
+
+Si escribes el nombre de un municipio, una ciudad o un barrio, PANOPTES lo busca en Wikidata. Si el nombre corresponde a un lugar, la página lo investiga como tal. El globo vuela hasta allí con la vista inclinada y dibuja una zona circular, con un radio calculado a partir de la superficie del municipio. La ficha del lugar muestra:
+
+| Apartado | Qué muestra | De dónde sale |
+|---|---|---|
+| Hora local | Hora y día en el lugar, con su zona horaria | Open-Meteo |
+| Tiempo | Estado del cielo, temperatura, humedad y viento; las próximas 6 horas; hoy y mañana | Open-Meteo, renovado cada 15 minutos |
+| Aire | Índice europeo de calidad del aire, PM2,5, PM10, NO₂ y ozono | Modelo CAMS de Copernicus, vía Open-Meteo, renovado cada hora |
+| Sol | Altura del Sol ahora, salida y puesta | Calculado en el navegador y Open-Meteo |
+| Satélites | Cuántos están sobre el horizonte ahora y cuáles se pueden ver a simple vista | CelesTrak, calculado en el navegador |
+| Estaciones | Próximo paso de la ISS y de Tiangong, su altura máxima y si se verá | CelesTrak, calculado en el navegador |
+| Cámaras | Cámaras públicas de tráfico en la zona y alrededor; al pulsar una se abre su imagen | Redes oficiales de tráfico |
+| Sismos | Terremotos de magnitud 2,5 o más a menos de 300 km | USGS |
+| Aviones y tráfico | Enlaces al tráfico aéreo en directo sobre la zona, al mapa de la DGT y a Google Maps con tráfico | airplanes.live, DGT, Google |
+| Datos del lugar | Población, superficie, densidad, altitud, códigos postales, gentilicio, alcaldía y web | Wikidata |
+
+Además, analiza la web oficial del lugar (DNS, servidores, certificados) y busca su nombre en la prensa, igual que con una organización. La hora, el Sol, los satélites y las estaciones se actualizan solos cada dos segundos mientras la página está abierta.
 
 ## Globo 3D
 
@@ -76,7 +97,9 @@ Las API públicas de posiciones ADS-B piden una clave o no permiten que otra web
 
 ## Límites
 
-- Solo organizaciones y dominios: rechaza búsquedas de personas.
+- Solo organizaciones, dominios y lugares: rechaza búsquedas de personas.
+- Los lugares se buscan por su nombre en Wikidata. No se buscan direcciones postales.
+- El tiempo y la calidad del aire salen de modelos para el punto central del lugar, no de una estación de medida.
 - Del registro del dominio muestra el registrador, las fechas y el estado, nunca datos de contacto.
 - La ubicación de las IP es aproximada. En redes anycast, como Cloudflare, no se muestra.
 - Algunos operadores no permiten mostrar sus imágenes fuera de su web. Entonces la ficha lo indica y ofrece abrir la imagen o la fuente oficial.
@@ -84,7 +107,7 @@ Las API públicas de posiciones ADS-B piden una clave o no permiten que otra web
 
 ## Instantánea
 
-La página incluye respuestas reales grabadas el 18 de diciembre de 2026 para Inditex y telefonica.com, y las posiciones de cámaras, satélites y sismos del 19 de diciembre. Se usan en visores que bloquean las conexiones externas, como el de Claude; allí el callejero, la vista satélite y las imágenes de las cámaras no están disponibles.
+La página incluye respuestas reales grabadas para tres consultas: Inditex y telefonica.com, el 18 de diciembre de 2026, y Pozuelo de Alarcón, el 21 de diciembre. También lleva las posiciones de cámaras, satélites y sismos del 19 de diciembre. Se usan en visores que bloquean las conexiones externas, como el de Claude. Allí el callejero, la vista satélite y las imágenes de las cámaras no están disponibles. El tiempo y la calidad del aire de Pozuelo son los grabados, con su fecha; la hora, el Sol y los satélites se calculan al momento.
 
 ## Licencias
 
@@ -94,4 +117,5 @@ La página incluye respuestas reales grabadas el 18 de diciembre de 2026 para In
 - Callejero: Esri, HERE, Garmin, © colaboradores de OpenStreetMap y la comunidad GIS. Imagen satélite: Esri, Maxar, Earthstar Geographics. Ambos son servicios de Esri sujetos a sus condiciones de uso.
 - Cámaras: DGT; Ayuntamiento de Madrid; Powered by TfL Open Data; Fintraffic / digitraffic.fi, CC BY 4.0; Transport Department de Hong Kong (DATA.GOV.HK); NYC DOT; Caltrans; Land Transport Authority, Singapore Open Data Licence.
 - Satélites: elementos orbitales de CelesTrak. Sismos: USGS, dominio público.
+- Tiempo: Open-Meteo.com, CC BY 4.0. Calidad del aire: generado con información del Copernicus Atmosphere Monitoring Service (CAMS), servida por Open-Meteo.
 - Los datos pertenecen a sus fuentes, enlazadas desde la página.
